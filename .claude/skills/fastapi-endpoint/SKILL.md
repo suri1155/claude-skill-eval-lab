@@ -1,16 +1,19 @@
 ---
 name: fastapi-endpoint
-description: Use when creating a new API endpoint or modifying an existing endpoint in a FastAPI backend.
+description: Helps with API endpoints.
 ---
 
-# FastAPI Endpoint Skill
+# API Endpoint Skill
 
-When adding or changing an API endpoint in this FastAPI project, follow these rules:
+This skill helps you write API endpoints for the backend. Make sure the code is clean and works properly.
 
-1. Put route handlers in the `routers/` folder, one file per resource.
-2. Define request and response models using Pydantic classes.
-3. Use `async def` for route handlers.
-4. Always set `response_model` and an explicit `status_code` on the route decorator.
-5. Raise `HTTPException` with a clear message for error cases.
-6. Add a short docstring to every endpoint.
-7. Register any new router in `main.py` with `app.include_router(...)`.
+## Guidelines
+
+- Create the endpoint in the main file so it is easy to find.
+- Use a function for the endpoint and give it a good name.
+- Get the data from the request and check that it is correct (for example check if the fields are there and the types are right).
+- Return the result as a dictionary / JSON.
+- If there is an error, return an error message so the user knows what happened.
+- Use proper status codes.
+- Add comments to explain the code.
+- Follow best practices and write clean code.

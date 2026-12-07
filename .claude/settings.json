@@ -10,5 +10,8 @@
   },
   "enabledPlugins": {
     "skill-creator@claude-plugins-official": true
+  },
+  "skillOverrides": {
+    "anthropic-skills:skill-creator": "off"
   }
 }

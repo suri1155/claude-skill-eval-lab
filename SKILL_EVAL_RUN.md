@@ -23,10 +23,30 @@ flowchart LR
 
 | Step | What you do | Outcome |
 |:----:|-------------|---------|
+| **0** | Reload plugins (`/reload-plugins`) | `skill-creator` available in the CLI |
 | **1** | Run the eval | Workspace, test cases, and iteration-1 results |
 | **2** | Review results in the viewer | Feedback submitted |
 | **3.1** | Satisfied → save feedback | `feedback.json` written |
 | **3.2** | Not satisfied → improve and re-run | Skill updated, iteration-2 results |
+
+---
+
+## 0️⃣ Step 0: Make sure the `skill-creator` plugin is loaded
+
+The `skill-creator` plugin is configured in [`.claude/settings.json`](.claude/settings.json) (`extraKnownMarketplaces` + `enabledPlugins`), so you don't install it by hand. However, the Claude CLI only reads `settings.json` at startup. If you change it while a session is open, reload the plugins from inside the CLI:
+
+```text
+/reload-plugins
+```
+
+| Situation | What to do |
+|-----------|------------|
+| First time opening the project, or you just edited `settings.json` | Run `/reload-plugins` (or restart `claude`) |
+| `/skill-creator:skill-creator` is not recognized | Run `/reload-plugins`, then check `/plugin` to confirm `skill-creator@claude-plugins-official` is enabled |
+| Marketplace not found | Run `/plugin marketplace add anthropics/claude-plugins-official`, then `/reload-plugins` |
+
+> [!TIP]
+> After reloading, type `/skill-creator` in the CLI. If it autocompletes, you're ready for Step 1.
 
 ---
 
